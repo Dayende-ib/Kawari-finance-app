@@ -1,8 +1,32 @@
-# Kawari Finance App - Refactored
+# Kawari Finance App
 
-Une application de gestion financière simplifiée avec architecture moderne : **Express.js + MongoDB + React + TypeScript**.
+[![CI](https://github.com/Dayende-ib/Kawari-finance-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Dayende-ib/Kawari-finance-app/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)
+![Express](https://img.shields.io/badge/Express-Node.js-339933?logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+[![Licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-## 🎯 Changements de la Refonte
+Application de gestion financière pour petits commerçants et PME : clients, transactions,
+factures et paiements Mobile Money réunis dans un seul tableau de bord, pour savoir à tout
+moment où en est son argent.
+
+![Aperçu de Kawari](docs/apercu.webp)
+
+## ✨ Fonctionnalités
+
+- **Tableau de bord** : évolution mensuelle et transactions récentes
+- **Clients** : fiche client et historique des opérations
+- **Transactions** : saisie et suivi des entrées et sorties
+- **Factures** : génération à partir de modèles HTML (`default`, `modern`)
+- **Mobile Money** : soldes Orange Money et Moov Money
+- **Multi-entreprises** : gestion des vendeurs par entreprise et console plateforme pour suspendre ou réactiver une entreprise
+- **Notifications**
+- **Authentification** JWT avec refresh tokens et mots de passe hachés (bcrypt)
+
+**Stack :** React + TypeScript + Vite + TanStack Query + Tailwind (front),
+Express + Mongoose + MongoDB (back), Jest + Supertest + mongodb-memory-server (tests).
+
+## 🎯 Choix techniques
 
 ### Backend
 - ✅ **Base de données** : Remplacé Prisma par **Mongoose + MongoDB** (pas de compilation native)
