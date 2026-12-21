@@ -2,7 +2,11 @@ const mongoose = require('mongoose');
 
 const ensureInvoiceNumberIndex = async () => {
   const collection = mongoose.connection.db.collection('invoices');
-  const indexes = await collection.indexes();
+  // Sur une base neuve, la collection n'existe pas encore : indexes() lève NamespaceNotFound (code 26)
+  const indexes = await collection.indexes().catch((err) => {
+    if (err && err.code === 26) return [];
+    throw err;
+  });
   const numberIndex = indexes.find((idx) => idx.name === 'number_1');
   if (numberIndex && !numberIndex.sparse && !numberIndex.partialFilterExpression) {
     await collection.dropIndex('number_1');

@@ -83,13 +83,21 @@ beforeEach(async () => {
 test('register creates an admin with companyId', async () => {
   const res = await request(app)
     .post('/api/auth/register')
-    .send({ name: 'Company Admin', email: 'admin@company.com', password: 'Password123!' });
+    .send({ name: 'Company Admin', companyName: 'Kawari SARL', email: 'admin@company.com', password: 'Password123!' });
 
   expect(res.status).toBe(200);
   expect(res.body.user.role).toBe('admin');
 
   const user = await User.findOne({ email: 'admin@company.com' }).lean();
   expect(String(user._id)).toBe(String(user.companyId));
+});
+
+test('register requires a company name', async () => {
+  const res = await request(app)
+    .post('/api/auth/register')
+    .send({ name: 'Company Admin', email: 'admin@company.com', password: 'Password123!' });
+
+  expect(res.status).toBe(400);
 });
 
 test('login rejects invalid credentials', async () => {
@@ -103,7 +111,7 @@ test('login rejects invalid credentials', async () => {
 test('refresh token rotates and revokes old token', async () => {
   await request(app)
     .post('/api/auth/register')
-    .send({ name: 'Company Admin', email: 'admin@company.com', password: 'Password123!' });
+    .send({ name: 'Company Admin', companyName: 'Kawari SARL', email: 'admin@company.com', password: 'Password123!' });
 
   const loginRes = await request(app)
     .post('/api/auth/login')
@@ -128,7 +136,7 @@ test('refresh token rotates and revokes old token', async () => {
 test('logout revokes refresh token', async () => {
   await request(app)
     .post('/api/auth/register')
-    .send({ name: 'Company Admin', email: 'admin@company.com', password: 'Password123!' });
+    .send({ name: 'Company Admin', companyName: 'Kawari SARL', email: 'admin@company.com', password: 'Password123!' });
 
   const loginRes = await request(app)
     .post('/api/auth/login')
